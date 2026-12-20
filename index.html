@@ -9,21 +9,73 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
     <!-- CHARACTER ENCODING & VIEWPORT FOR RESPONSIVENESS -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="https://i.ibb.co/rfXsd7L9/my-name-is.png">
+    <meta name="theme-color" content="#f8f5f0">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
     <!-- PAGE TITLE (appears in browser tab and search results) -->
     <!-- EDIT THIS: Change the title to your name or portfolio title -->
-    <title>Imasha ッ </title>
+    <title>Imasha Randula | Cloud Infrastructure &amp; DevOps Portfolio</title>
 
-    <!-- GOOGLE FONTS PRECONNECTION (faster font loading) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- SEO: search result snippet, canonical URL and social share previews -->
+    <meta name="description"
+        content="Imasha Randula is an IT undergraduate at SLIIT focused on cloud infrastructure and DevOps: Linux, Docker, CI/CD pipelines and reliable backend systems. Projects, skills and contact.">
+    <meta name="author" content="Imasha Randula">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://me-self-zeta.vercel.app/">
 
-    <!-- INTER FONT FAMILY (main font for entire website) -->
-    <!-- EDIT THIS: Change font weights (300-700) or replace with different font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Imasha Randula">
+    <meta property="og:title" content="Imasha Randula | Cloud Infrastructure &amp; DevOps Portfolio">
+    <meta property="og:description"
+        content="IT undergraduate at SLIIT building and automating cloud-native infrastructure, CI/CD pipelines and backend systems.">
+    <meta property="og:url" content="https://me-self-zeta.vercel.app/">
+    <meta property="og:image" content="https://me-self-zeta.vercel.app/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portrait of Imasha Randula">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Imasha Randula | Cloud Infrastructure &amp; DevOps Portfolio">
+    <meta name="twitter:description"
+        content="IT undergraduate at SLIIT building and automating cloud-native infrastructure, CI/CD pipelines and backend systems.">
+    <meta name="twitter:image" content="https://me-self-zeta.vercel.app/images/og-image.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Imasha Randula",
+        "url": "https://me-self-zeta.vercel.app/",
+        "image": "https://me-self-zeta.vercel.app/images/og-image.jpg",
+        "jobTitle": "Cloud Infrastructure & DevOps",
+        "email": "mailto:imasherrandula@gmail.com",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sri Lanka Institute of Information Technology (SLIIT)" },
+        "knowsAbout": ["Cloud Infrastructure", "DevOps", "Linux", "Docker", "CI/CD", "Spring Boot", "Microservices"],
+        "sameAs": [
+            "https://github.com/itz-im45h4",
+            "https://linkedin.com/in/im45h4",
+            "https://www.instagram.com/im45h4/"
+        ]
+    }
+    </script>
+
+    <!-- SELF-HOSTED INTER VARIABLE FONT (weights 300-700 in one file, no third-party requests) -->
+    <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- HERO IMAGE PRELOAD (largest image above the fold) -->
+    <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+        imagesrcset="images/profileimg-640.avif 640w, images/profileimg-1024.avif 1024w"
+        imagesizes="(max-width: 992px) 100vw, 50vw">
 
     <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 300 700;
+            font-display: swap;
+            src: url('fonts/inter-latin-var.woff2') format('woff2');
+        }
+
         /* ===================================================================
            CSS VARIABLES - Change these colors to customize the entire website
            ===================================================================
@@ -258,7 +310,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             /* Transparent background */
             cursor: pointer;
             /* Pointer cursor on hover */
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
             /* Smooth animation on interaction */
             position: relative;
             /* Position for animated background */
@@ -749,7 +801,9 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             /* Fallback color */
             /* BACKGROUND IMAGE: Full-width background image for quote section */
             /* EDIT THIS: Replace the image URL with your own background image */
-            background-image: url('https://i.ibb.co/wZDMBBJ0/image.jpg');
+            background-image: url('images/quote-bg.jpg');
+            background-image: image-set(url('images/quote-bg-2000.avif') type('image/avif'),
+                    url('images/quote-bg.jpg') type('image/jpeg'));
             background-size: cover;
             /* Cover entire section */
             background-position: center;
@@ -774,6 +828,13 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             /* Vertically center content */
             overflow: hidden;
             /* Hide overflow */
+        }
+
+        @media (max-width: 1000px) {
+            .quote-section {
+                background-image: image-set(url('images/quote-bg-1000.avif') type('image/avif'),
+                        url('images/quote-bg.jpg') type('image/jpeg'));
+            }
         }
 
         /* QUOTE SECTION OVERLAY - Darkens background image */
@@ -1183,6 +1244,18 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
         }
 
         @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .fade-in,
+            .slide-in-left,
+            .slide-in-right {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
 
             .contact-card,
             .contact-card-icon,
@@ -1652,9 +1725,8 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             /* Light gold border */
             padding: 2.5rem;
             border-radius: 1.5rem;
-            transition: all 0.4s ease;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
             position: relative;
-            backdrop-filter: blur(10px);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
             display: flex;
             flex-direction: column;
@@ -1681,7 +1753,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             justify-content: center;
             color: var(--accent-color);
             margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
         }
 
         .skill-card:hover .skill-icon {
@@ -1831,8 +1903,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             border-radius: 1.5rem;
             padding: 1.5rem;
             position: relative;
-            transition: all 0.4s ease;
-            backdrop-filter: blur(10px);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
             display: flex;
             flex-direction: column;
             min-width: 0;
@@ -1973,7 +2044,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             align-items: center;
             justify-content: center;
             color: var(--accent-color);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
             cursor: pointer;
         }
 
@@ -1999,7 +2070,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             color: var(--heading-color);
             border: 1px solid rgba(0, 0, 0, 0.05);
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
             position: relative;
             overflow: hidden;
             z-index: 1;
@@ -2174,7 +2245,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         }
 
@@ -2326,7 +2397,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
             cursor: pointer;
             position: relative;
             box-shadow: 0 6px 18px rgba(91, 72, 52, 0.05);
@@ -2527,7 +2598,12 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
         <!-- EDIT THIS: Replace image URL with your own photo (landscape or square aspect ratio works best) -->
         <div class="header-image">
             <!-- HEADER IMAGE: Main hero/header portrait - full height image (aspect ratio: landscape/square works best) -->
-            <img src="images/profileimg.jpg" alt="hey it me =)" border="0">
+            <picture>
+                <source type="image/avif" srcset="images/profileimg-640.avif 640w, images/profileimg-1024.avif 1024w"
+                    sizes="(max-width: 992px) 100vw, 50vw">
+                <img src="images/profileimg.jpg" alt="Imasha Randula standing in front of snowy mountains" width="1024"
+                    height="1024" fetchpriority="high">
+            </picture>
         </div>
     </header>
 
@@ -2571,7 +2647,13 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             <!-- EDIT THIS: Replace image URL with your own photo -->
             <div class="bio-image">
                 <!-- BIO IMAGE: Secondary portrait for bio/about section (aspect ratio: landscape/square works best) -->
-                <img src="images/aboutme.jpg" alt="PXL-20250120-042907330-MP-1-4-1" border="0">
+                <picture>
+                    <source type="image/avif"
+                        srcset="images/aboutme-640.avif 640w, images/aboutme-1000.avif 1000w, images/aboutme-1400.avif 1400w"
+                        sizes="(max-width: 992px) 90vw, 45vw">
+                    <img src="images/aboutme.jpg" alt="Imasha Randula holding a robotics car he built" width="1000"
+                        height="1135" loading="lazy" decoding="async">
+                </picture>
             </div>
         </section>
 
@@ -2813,7 +2895,13 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             <!-- EDIT THIS: Replace image URL with your own contact/workspace image -->
             <div class="contact-image">
                 <!-- CONTACT IMAGE: Large image for contact section (height: 80vh) - shows workspace/data analysis environment -->
-                <img src="images/footerfine.jpg" alt="Contact image">
+                <picture>
+                    <source type="image/avif"
+                        srcset="images/footerfine-800.avif 800w, images/footerfine-1200.avif 1200w, images/footerfine-1536.avif 1536w"
+                        sizes="(max-width: 992px) 100vw, 67vw">
+                    <img src="images/footerfine.jpg" alt="Illustration of a girl feeding a cat" width="1200" height="800"
+                        loading="lazy" decoding="async">
+                </picture>
             </div>
 
             <!-- CONTACT CONTENT - Right side with heading and contact info -->
@@ -2896,46 +2984,6 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                 <!-- CONTACT CALL-TO-ACTION BUTTON -->
                 <!-- EDIT THIS: Update email address in href="mailto:..." -->
                 <a href="mailto:imasherrandula@gmail.com" class="btn slide-in-right delay-300">SEND AN EMAIL</a>
-            </div>
-
-            <!-- FLOATING GHOST ANIMATION -->
-            <div id="ghost" style="position: fixed; bottom: 20px; right: 20px; pointer-events: none; z-index: 10;">
-                <div id="red">
-                    <div id="pupil"></div>
-                    <div id="pupil1"></div>
-                    <div id="eye"></div>
-                    <div id="eye1"></div>
-                    <div id="top0"></div>
-                    <div id="top1"></div>
-                    <div id="top2"></div>
-                    <div id="top3"></div>
-                    <div id="top4"></div>
-                    <div id="st0"></div>
-                    <div id="st1"></div>
-                    <div id="st2"></div>
-                    <div id="st3"></div>
-                    <div id="st4"></div>
-                    <div id="st5"></div>
-                    <div id="an1"></div>
-                    <div id="an2"></div>
-                    <div id="an3"></div>
-                    <div id="an4"></div>
-                    <div id="an5"></div>
-                    <div id="an6"></div>
-                    <div id="an7"></div>
-                    <div id="an8"></div>
-                    <div id="an9"></div>
-                    <div id="an10"></div>
-                    <div id="an11"></div>
-                    <div id="an12"></div>
-                    <div id="an13"></div>
-                    <div id="an14"></div>
-                    <div id="an15"></div>
-                    <div id="an16"></div>
-                    <div id="an17"></div>
-                    <div id="an18"></div>
-                </div>
-                <div id="shadow"></div>
             </div>
         </section>
     </main>
@@ -3038,13 +3086,14 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             const backToTopButton = document.querySelector('.back-to-top-button');
 
             /* SHOW/HIDE BUTTON - Display when scrolled down */
+            let backToTopVisible = false;
             window.addEventListener('scroll', () => {
-                if (window.scrollY > 300) {
-                    backToTopButton.classList.add('show');
-                } else {
-                    backToTopButton.classList.remove('show');
+                const shouldShow = window.scrollY > 300;
+                if (shouldShow !== backToTopVisible) {
+                    backToTopVisible = shouldShow;
+                    backToTopButton.classList.toggle('show', shouldShow);
                 }
-            });
+            }, { passive: true });
 
             /* SCROLL TO TOP - Smooth scroll to top when clicked */
             backToTopButton.addEventListener('click', () => {
@@ -3068,7 +3117,9 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                - focusTitle: (Optional) Longer title for Focus Mode (defaults to title)
                - tags:       Short subtitle shown under card title (e.g. 'Cloud, Go, Docker')
                - preview:    Either an image screenshot or a terminal snippet:
-                             1) { type: 'image', src: 'images/demo.png', alt: 'Demo preview' }
+                             1) { type: 'image', src: 'images/demo.jpg', alt: 'Demo preview', avif: [640, 1024, 1600] }
+                                (avif: optional widths; expects images/demo-640.avif etc. generated by
+                                 scripts/optimize-images.py. Omit it to use just the plain src image.)
                              2) { type: 'terminal', command: '$ ...', lines: ['...', '...'], status: '● ...' }
                - shortDesc:  1-2 sentence summary shown on modal grid cards
                - pills:      (Optional) 2-4 compact tech badges on modal cards
@@ -3118,7 +3169,8 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                     tags: 'Java, Spring Boot, React',
                     preview: {
                         type: 'image',
-                        src: 'images/lifeline.png',
+                        src: 'images/lifeline.jpg',
+                        avif: [640, 1024, 1600],
                         alt: 'lifeline blood donation dashboard'
                     },
                     shortDesc: 'Full‑stack blood donation platform connecting donors, hospitals, and admins with real‑time inventory, emergency requests, and appointment scheduling.',
@@ -3147,7 +3199,8 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                     tags: 'Web Design, ML, Python',
                     preview: {
                         type: 'image',
-                        src: 'images/weather.png',
+                        src: 'images/weather.jpg',
+                        avif: [640, 1024, 1600],
                         alt: 'Weather Prediction Homagama'
                     },
                     shortDesc: 'Localized weather forecasting platform for Homagama powered by a Python ML backend and a responsive glassmorphic dashboard.',
@@ -3172,7 +3225,8 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                     tags: 'Web Design, Java',
                     preview: {
                         type: 'image',
-                        src: 'images/salon.png',
+                        src: 'images/salon.jpg',
+                        avif: [640, 1024, 1600],
                         alt: 'Appointment Booking System'
                     },
                     shortDesc: 'Beauty salon appointment scheduling and client portal engineered in Java with time-slot conflict prevention and service catalogs.',
@@ -3298,7 +3352,16 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                 }).join('');
             }
 
-            function buildPreviewMockupHtml(project) {
+            function buildPreviewImageHtml(preview, alt, sizes) {
+                const src = preview.src || '';
+                const img = `<img src="${escapeHtml(src)}" alt="${alt}" width="1024" height="576" loading="lazy" decoding="async">`;
+                if (!Array.isArray(preview.avif) || !preview.avif.length) return img;
+                const base = src.replace(/\.[a-z0-9]+$/i, '');
+                const srcset = preview.avif.map(w => `${base}-${w}.avif ${w}w`).join(', ');
+                return `<picture><source type="image/avif" srcset="${escapeHtml(srcset)}" sizes="${sizes}">${img}</picture>`;
+            }
+
+            function buildPreviewMockupHtml(project, sizes = '(max-width: 640px) 90vw, 440px') {
                 const preview = project.preview || {};
                 let bodyHtml = '';
 
@@ -3317,10 +3380,9 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                         </div>`;
                 } else {
                     const alt = escapeHtml(preview.alt || project.title);
-                    const src = escapeHtml(preview.src || '');
                     bodyHtml = `
                         <div class="project-image-container">
-                            <img src="${src}" alt="${alt}">
+                            ${buildPreviewImageHtml(preview, alt, sizes)}
                         </div>`;
                 }
 
@@ -3369,6 +3431,13 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                     `).join('');
                 }
 
+                updateProjectScrollButtons();
+            }
+
+            let modalGridRendered = false;
+            function renderModalGrid() {
+                if (modalGridRendered) return;
+                modalGridRendered = true;
                 if (modalProjectsGrid) {
                     modalProjectsGrid.innerHTML = PROJECTS_DATA.map(project => {
                         const pills = project.pills || (project.tags ? project.tags.split(',').map(t => t.trim()).filter(Boolean) : []);
@@ -3376,7 +3445,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                         return `
                             <article class="modal-project-card" data-project-id="${escapeHtml(project.id)}">
                                 <div class="modal-card-top">
-                                    ${buildPreviewMockupHtml(project)}
+                                    ${buildPreviewMockupHtml(project, '(max-width: 640px) 90vw, (max-width: 1080px) 45vw, 420px')}
                                     <h3 class="modal-card-title">${escapeHtml(project.title)}</h3>
                                     <p class="modal-card-tags">${escapeHtml(modalTags)}</p>
                                     <p class="modal-card-desc">${escapeHtml(project.shortDesc)}</p>
@@ -3393,8 +3462,6 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                         `;
                     }).join('');
                 }
-
-                updateProjectScrollButtons();
             }
 
             renderProjects();
@@ -3427,7 +3494,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                     });
                 }
 
-                spotlightMedia.innerHTML = buildPreviewMockupHtml(project);
+                spotlightMedia.innerHTML = buildPreviewMockupHtml(project, '(max-width: 900px) 90vw, 700px');
                 spotlightCategory.textContent = project.category || project.tags || '';
                 spotlightTitle.textContent = project.focusTitle || project.title;
                 spotlightDesc.textContent = project.focusDesc || project.shortDesc || '';
@@ -3456,6 +3523,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
 
             function openProjectsModal(initialProjectId = PROJECTS_DATA[0]?.id) {
                 if (!projectsModal) return;
+                renderModalGrid();
                 projectsModal.classList.add('active');
                 projectsModal.setAttribute('aria-hidden', 'false');
                 document.body.classList.add('modal-open');
@@ -3546,8 +3614,8 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
     <!-- ====================================================================
          BACK TO TOP BUTTON - 
          ==================================================================== -->
-    <button class="back-to-top-button">
-        <svg class="back-to-top-icon" viewBox="0 0 384 512">
+    <button class="back-to-top-button" aria-label="Back to top">
+        <svg class="back-to-top-icon" viewBox="0 0 384 512" aria-hidden="true">
             <path
                 d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z">
             </path>
