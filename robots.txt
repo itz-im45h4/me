@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://me-self-zeta.vercel.app/sitemap.xml
+Sitemap: https://lm45h4-me.vercel.app/sitemap.xml

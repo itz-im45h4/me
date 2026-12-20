@@ -15,38 +15,38 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
 
     <!-- PAGE TITLE (appears in browser tab and search results) -->
     <!-- EDIT THIS: Change the title to your name or portfolio title -->
-    <title>Imasha Randula | Cloud Infrastructure &amp; DevOps Portfolio</title>
+    <title>Imasha ッ</title>
 
     <!-- SEO: search result snippet, canonical URL and social share previews -->
     <meta name="description"
         content="Imasha Randula is an IT undergraduate at SLIIT focused on cloud infrastructure and DevOps: Linux, Docker, CI/CD pipelines and reliable backend systems. Projects, skills and contact.">
     <meta name="author" content="Imasha Randula">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://me-self-zeta.vercel.app/">
+    <link rel="canonical" href="https://lm45h4-me.vercel.app/">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Imasha Randula">
-    <meta property="og:title" content="Imasha Randula | Cloud Infrastructure &amp; DevOps Portfolio">
+    <meta property="og:title" content="Imasha ッ">
     <meta property="og:description"
         content="IT undergraduate at SLIIT building and automating cloud-native infrastructure, CI/CD pipelines and backend systems.">
-    <meta property="og:url" content="https://me-self-zeta.vercel.app/">
-    <meta property="og:image" content="https://me-self-zeta.vercel.app/images/og-image.jpg">
+    <meta property="og:url" content="https://lm45h4-me.vercel.app/">
+    <meta property="og:image" content="https://lm45h4-me.vercel.app/images/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Portrait of Imasha Randula">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Imasha Randula | Cloud Infrastructure &amp; DevOps Portfolio">
+    <meta name="twitter:title" content="Imasha ッ">
     <meta name="twitter:description"
         content="IT undergraduate at SLIIT building and automating cloud-native infrastructure, CI/CD pipelines and backend systems.">
-    <meta name="twitter:image" content="https://me-self-zeta.vercel.app/images/og-image.jpg">
+    <meta name="twitter:image" content="https://lm45h4-me.vercel.app/images/og-image.jpg">
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Imasha Randula",
-        "url": "https://me-self-zeta.vercel.app/",
-        "image": "https://me-self-zeta.vercel.app/images/og-image.jpg",
+        "url": "https://lm45h4-me.vercel.app/",
+        "image": "https://lm45h4-me.vercel.app/images/og-image.jpg",
         "jobTitle": "Cloud Infrastructure & DevOps",
         "email": "mailto:imasherrandula@gmail.com",
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Sri Lanka Institute of Information Technology (SLIIT)" },
@@ -1252,9 +1252,9 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             .fade-in,
             .slide-in-left,
             .slide-in-right {
-                opacity: 1;
-                transform: none;
-                transition: none;
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
             }
 
             .contact-card,
@@ -3057,6 +3057,9 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             /* ===================================================================
                SMOOTH SCROLLING - Smooth scroll to sections when clicking links
                =================================================================== */
+            const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const scrollBehavior = () => (reducedMotionQuery.matches ? 'auto' : 'smooth');
+
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 /* Add click handler to all anchor links */
                 anchor.addEventListener('click', function (e) {
@@ -3070,7 +3073,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                         /* SMOOTH SCROLL - Animate scroll to target element */
                         window.scrollTo({
                             top: targetElement.offsetTop,  /* Position to scroll to (top of element) */
-                            behavior: 'smooth'             /* Use smooth scroll animation */
+                            behavior: scrollBehavior()     /* Smooth unless the user prefers reduced motion */
                         });
                     }
                 });
@@ -3099,7 +3102,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
             backToTopButton.addEventListener('click', () => {
                 window.scrollTo({
                     top: 0,
-                    behavior: 'smooth'
+                    behavior: scrollBehavior()
                 });
             });
 
@@ -3361,7 +3364,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                 return `<picture><source type="image/avif" srcset="${escapeHtml(srcset)}" sizes="${sizes}">${img}</picture>`;
             }
 
-            function buildPreviewMockupHtml(project, sizes = '(max-width: 640px) 90vw, 440px') {
+            function buildPreviewMockupHtml(project, sizes = '(max-width: 640px) 70vw, 440px') {
                 const preview = project.preview || {};
                 let bodyHtml = '';
 
@@ -3510,7 +3513,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                 spotlightEl.classList.add('active');
 
                 if (scrollToTop && projectsModalBody) {
-                    projectsModalBody.scrollTo({ top: 0, behavior: 'smooth' });
+                    projectsModalBody.scrollTo({ top: 0, behavior: scrollBehavior() });
                 }
             }
 
@@ -3597,7 +3600,7 @@ hello if u looking for my source code then here it is lol :D ENJOY BAHAHAHAHHA
                 const firstCard = recentProjectsGrid.querySelector('.new-project-card');
                 const gap = parseFloat(getComputedStyle(recentProjectsGrid).columnGap) || 24;
                 const step = firstCard ? firstCard.getBoundingClientRect().width + gap : 340;
-                recentProjectsGrid.scrollBy({ left: direction * step, behavior: 'smooth' });
+                recentProjectsGrid.scrollBy({ left: direction * step, behavior: scrollBehavior() });
             }
 
             if (projectsPrevBtn && projectsNextBtn && recentProjectsGrid) {
